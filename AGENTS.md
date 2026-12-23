@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack Start file routes with shared editorial sections in src/components/site; this keeps the five public pages consistent.
+- Keep authentic copy and configurable external links in src/lib/site-content.ts; never invent purchase destinations.
+- Contact submissions use a validated public server function with admin insert only, private RLS storage and owner email notification; visitors never receive access to stored messages.

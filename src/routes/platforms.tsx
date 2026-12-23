@@ -1,0 +1,6 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { BookCover } from '@/components/site/book-cover';
+import { PurchaseButton, ConnectBanner } from '@/components/site/sections';
+import { pageMeta } from '@/lib/site-content';
+export const Route = createFileRoute('/platforms')({ head: () => pageMeta('Platforms | Find Niki Tucci’s Books', 'Find purchasing information for The Adventures of Clyde: The Radioactive Super Cat by Niki Tucci.'), component: Platforms });
+function Platforms() { return <><div className="page-heading container"><span className="eyebrow">BRING THE ADVENTURE HOME</span><h1>Your next chapter<br/><em>starts here.</em></h1><p>Discover the world of Clyde and a story with something meaningful on every page.</p></div><section className="container platform-panel"><div className="platform-cover"><BookCover/></div><div><span className="eyebrow">FEATURED BOOK</span><h2>The Adventures of Clyde</h2><p>The Radioactive Super Cat<br/>By Niki Tucci</p><div className="platform-name">amazon<span>↗</span></div><PurchaseButton/><p className="small-copy">The exact Amazon listing is awaiting confirmation. No additional platforms have been announced.</p></div></section><ConnectBanner/></>; }

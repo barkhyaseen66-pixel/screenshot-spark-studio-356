@@ -1,23 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowDown, Sprout } from 'lucide-react';
+import { BookCover } from '@/components/site/book-cover';
+import { AuthorSection, MissionSection, BookSection, ConnectBanner } from '@/components/site/sections';
+import { pageMeta } from '@/lib/site-content';
+export const Route = createFileRoute('/')({ head: () => pageMeta('Niki Tucci Books | Stories That Inspire. Adventures That Empower.', 'Discover Niki Tucci and The Adventures of Clyde: The Radioactive Super Cat, a children’s book series about faith, courage, kindness and resilience.'), component: Home });
+function Home() {
+ return <><section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><span className="eyebrow-line"/>MEET THE AUTHOR · NIKI TUCCI</span><h1>Stories That<br/>Inspire.<br/>Adventures That<br/><em>Empower.</em></h1><p>Discover the extraordinary world of Clyde, the Radioactive Super Cat — a heartwarming children’s book series about faith, courage, kindness, and finding strength through life’s challenges.</p><div className="hero-actions"><Link to="/about-the-book" className="button">Discover the Book <ArrowRight size={17}/></Link><Link to="/about-the-author" className="text-link">Meet the Author <ArrowUpRightIcon/></Link></div></div><div className="hero-art"><div className="art-top"><span>A LITTLE FAITH.<br/>A GREAT BIG ADVENTURE.</span><Sprout size={32} strokeWidth={1}/></div><div className="hero-book"><BookCover priority/></div><div className="hero-art-bottom"><span>The Adventures of Clyde</span><small>THE RADIOACTIVE SUPER CAT</small></div><div className="hero-art-index">01 / THE CLYDE SERIES</div></div></div><div className="container hero-bottom"><span>IMAGINATION MEETS INSPIRATION</span><a href="#author-introduction" aria-label="Scroll to author introduction">SCROLL TO DISCOVER <ArrowDown size={14}/></a></div></section><div className="values-strip"><span>Faith in every chapter</span><i>✧</i><span>Courage in every adventure</span><i>✧</i><span>Kindness on every page</span></div><div id="author-introduction"><AuthorSection/></div><MissionSection/><BookSection/><ConnectBanner/></>;
 }
+function ArrowUpRightIcon() { return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>; }
